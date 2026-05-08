@@ -78,6 +78,24 @@ resource "azurerm_container_registry" "main" {
 }
 
 # =============================================================================
+# Static Web App — hosts nordstokke.no (free tier)
+# =============================================================================
+# This creates the SWA resource. The actual deployment happens via a GitHub
+# Actions workflow in the website repo, using the deployment token (api_key)
+# that this resource generates. Think of it like creating an empty slot that
+# the CI/CD pipeline fills with your built website.
+
+resource "azurerm_static_web_app" "web" {
+  name                = "nordstokke-web"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = "westeurope" # SWA has limited region availability — norwayeast not supported
+  sku_tier            = "Free"
+  sku_size            = "Free"
+
+  tags = azurerm_resource_group.main.tags
+}
+
+# =============================================================================
 # Budget Alert — critical cost protection
 # =============================================================================
 

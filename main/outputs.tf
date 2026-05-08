@@ -27,3 +27,14 @@ output "acr_login_server" {
   description = "Login server URL for the container registry"
   value       = azurerm_container_registry.main.login_server
 }
+
+output "swa_default_hostname" {
+  description = "Default hostname of the Static Web App"
+  value       = azurerm_static_web_app.web.default_host_name
+}
+
+output "swa_api_key" {
+  description = "Deployment token for the Static Web App — used in GitHub Actions"
+  value       = azurerm_static_web_app.web.api_key
+  sensitive   = true
+}
