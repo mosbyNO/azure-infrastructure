@@ -93,6 +93,19 @@ resource "azurerm_static_web_app" "web" {
   sku_size            = "Free"
 
   tags = azurerm_resource_group.main.tags
+
+
+  # Azure writes repository_url/repository_branch onto the SWA itself when the
+  # GitHub Actions workflow deploys using the API token. They can't be managed
+  # here (repository_token must be set alongside them and can't be read back),
+  # so Terraform would try to null them on every plan and CI would re-set them.
+  # See: provider docs for azurerm_static_web_app, "repository_*" arguments.
+  lifecycle {
+    ignore_changes = [
+      repository_url,
+      repository_branch,
+    ]
+  }
 }
 
 # =============================================================================
